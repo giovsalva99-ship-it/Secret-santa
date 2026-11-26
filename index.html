@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ee7d0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Secret Santa">
+<meta name="description" content="Il Secret Santa dell'associazione: iscriviti, scopri a chi fare il regalo e chatta in anonimo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Secret Santa">
+<meta property="og:description" content="Iscriviti, scopri a chi fare il regalo e chatta in anonimo con il tuo Babbo Natale segreto.">
+<meta property="og:locale" content="it_IT">
+<title>Secret Santa</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+
+<!-- Barra del marchio: logo, nome evento, associazione, chip del profilo -->
+<header class="brandbar">
+  <span class="r" aria-hidden="true">★</span>
+  <div class="wrap">
+    <img id="logo" src="logo.webp" alt="">
+    <div class="bt">
+      <h1 id="title">Secret Santa</h1>
+      <p id="assoc"></p>
+    </div>
+    <button class="mechip" id="meChip" hidden aria-label="Il tuo profilo"></button>
+  </div>
+</header>
+
+<!-- Compare solo quando il database non è ancora collegato -->
+<div class="demo" id="demo" hidden></div>
+
+<!-- Tutte le schermate vengono disegnate qui da app.js -->
+<main id="app">
+  <div class="wrap"><div class="skel"></div><div class="skel"></div></div>
+</main>
+
+<footer>
+  <span id="foot"></span><br>
+  <a class="lnk" href="#organizzatore">Area organizzatore</a>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 37l32-3z" fill="#ee7d0e"/></svg>
+  <span id="toastt"></span>
+</div>
+
+<!-- 1) configurazione (qui incolli i dati di Supabase)
+     2) backend di prova, usato solo finché Supabase non è collegato
+     3) l'app -->
+<script src="config.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
